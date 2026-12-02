@@ -1,5 +1,5 @@
 <!--
-  ~ Copyright (c) 2005 - 2014, WSO2 Inc. (http://www.wso2.org) All Rights Reserved.
+  ~ Copyright (c) 2026, WSO2 Inc. (http://www.wso2.org) All Rights Reserved.
   ~
   ~ Licensed under the Apache License, Version 2.0 (the "License"); you may not
   ~ use this file except in compliance with the License. You may obtain a copy
@@ -102,6 +102,11 @@
         <property key="mail.smtp.auth">true</property>
         <property key="mail.smtp.signature">sampathpiyadarshana398@gmail.com</property>
         <property key="mail.smtp.replyTo">sampathpiyadarshana398@gmail.com</property>
+        <property key="mail.smtp.authType"></property>
+        <property key="mail.smtp.clientId"></property>
+        <property key="mail.smtp.clientSecret"></property>
+        <property key="mail.smtp.tokenEndpoint"></property>
+        <property key="mail.smtp.scopes"></property>
         <!-- Thread Pool Related Properties -->
         <property key="minThread">8</property>
         <property key="maxThread">100</property>

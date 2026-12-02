@@ -270,6 +270,8 @@
         </ListenerInvocationPolicy>
         <!--   Flag to enable or disable tenant theming for the management console    -->
         <EnableTenantThemeManagement>true</EnableTenantThemeManagement>
+        <!--  Public key certificate signing algorithm for tenants    -->
+        <SigningAlgorithm>MD5withRSA</SigningAlgorithm>
     </Tenant>
 
     <!--
@@ -283,12 +285,15 @@
         <ForceLocalCache>true</ForceLocalCache>
         <DiscardEmptyCaches>false</DiscardEmptyCaches>
         <CacheInvalidationImpl>org.wso2.carbon.caching.impl.clustering.ClusterCacheInvalidationRequestSender</CacheInvalidationImpl>
+        <CachePropagationEnabled></CachePropagationEnabled>
     </Cache>
 
     <!--
     Axis2 related configurations
     -->
     <Axis2Config>
+        <!-- When true, a service-level <module ref="addressing"/> declared in a bundle services.xml is not engaged. -->
+        <DisableAddressing>true</DisableAddressing>
         <!--
              Location of the Axis2 Services & Modules repository
 
@@ -519,6 +524,15 @@
             </Patterns>
         </XSSPreventionConfig>
 
+
+        <AdminServiceGetRequestFilter>
+            <AllowAllAdminServices></AllowAllAdminServices>
+            <AllowedGetURIs>
+                <URI>/services/mex-ut/get</URI>
+                <URI>/services/mex-ut2/get</URI>
+                <URI>/services/RedirectorServletService/validateTenant</URI>
+            </AllowedGetURIs>
+        </AdminServiceGetRequestFilter>
     </Security>
 <HideMenuItemIds>
 <HideMenuItemId>claim_mgt_menu</HideMenuItemId>
@@ -699,6 +713,9 @@
         <disableRestart>false</disableRestart>
      </disableShutdownRestartFromUI>
 
+    <!-- Configure for adding generated user id claim value with user creation db request for non unique id userstores -->
+    <IsUserIdAdditionEnabledForUserCreationRequest>false</IsUserIdAdditionEnabledForUserCreationRequest>
+
     <!-- Configure disable/enable server shutdown and restart from API -->
 
      <enableShutdownRestartFromAPI>
@@ -709,4 +726,49 @@
     <!-- Configure password validity period for initially set password -->
     <DefaultPasswordValidityPeriod></DefaultPasswordValidityPeriod>
 
+    <!-- Optimize the user search through UIDs in UniqueJDBCUserStore -->
+    <JDBCUserStore>
+        <enableOptimizedJDBCSearch>false</enableOptimizedJDBCSearch>
+    </JDBCUserStore>
+
+    <!-- Enable/Disable circuit breaker for userstores to ensure backward compatibility -->
+    <UserStore>
+        <enableCircuitBreakerForUserStores>true</enableCircuitBreakerForUserStores>
+        <maxConnectionRetryCount>5</maxConnectionRetryCount>
+        <minConnectionRetryDelayInMilliSeconds>60000</minConnectionRetryDelayInMilliSeconds>
+    </UserStore>
+
+    <!-- Apache HttpClient configurations -->
+    <HttpClient>
+        <Connection>
+            <TimeoutInMilliSeconds>180000</TimeoutInMilliSeconds>
+        </Connection>
+        <Socket>
+            <TimeoutInMilliSeconds>300000</TimeoutInMilliSeconds>
+        </Socket>
+        <ConnectionPool>
+            <Enabled>false</Enabled>
+            <MaxTotalConnections>125</MaxTotalConnections>
+            <DefaultMaxConnectionsPerRoute>125</DefaultMaxConnectionsPerRoute>
+            <AddKeepAliveStrategy>true</AddKeepAliveStrategy>
+        </ConnectionPool>
+    </HttpClient>
+
+	<DeniedAdminServices>
+    <!-- Do not change the deny_list to change the denied service list. Instead 
+     add the exceptions_to_deny_list to enable any disabled service.-->
+        <Service>CarbonAppUploader</Service>
+        <Service>WebappAdmin</Service>
+        <Service>FileDownloadService</Service>
+        <Service>FileUploadService</Service>
+        <Service>LoginStatisticsAdmin</Service>
+        <Service>NDataSourceAdmin</Service>
+    </DeniedAdminServices>
+
+    <!-- Reload a deployed webapp's context when a watched resource (WEB-INF/web.xml, WEB-INF/lib,
+         WEB-INF/classes) is modified at runtime. Set false to stop the spurious reload seen on
+         NFS-shared, multi-node deployments. Unrelated to JSP hot deployment. -->
+    <WebappManagement>
+        <WatchedResourceReloadEnabled>true</WatchedResourceReloadEnabled>
+    </WebappManagement>
 </Server>

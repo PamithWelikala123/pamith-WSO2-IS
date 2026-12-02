@@ -13,9 +13,9 @@
     "clientID": "CONSOLE",
     "debug": false,
     "developerApp": {
-            "displayName": "Develop",
             "basePath": "/develop",
-            "path": "/develop/applications"
+            "path": "/develop/applications",
+            "displayName": "Develop"
     },
     "idpConfigs": {
             "logoutEndpointURL": "${serverOrigin}/${tenantPrefix}/${superTenantDomain}/oidc/logout",
@@ -62,9 +62,6 @@
                     "feature": [
                             "console:applications"
                     ],
-                    "update": [
-                            "internal_application_mgt_update"
-                    ],
                     "create": [
                             "internal_application_mgt_create"
                     ],
@@ -76,9 +73,27 @@
                             "internal_userstore_view",
                             "internal_idp_view"
                     ],
+                    "update": [
+                            "internal_application_mgt_update"
+                    ],
                     "delete": [
                             "internal_application_mgt_delete"
                     ]
+                }
+            },
+            "consumptionTracking": {
+                "disabledFeatures": [
+                ],
+                "enabled": true,
+                "featureFlags": [],
+                "scopes": {
+                    "create": [],
+                    "delete": [],
+                    "feature": [
+                        "internal_governance_view"
+                    ],
+                    "read": [],
+                    "update": []
                 }
             },
             "approvals": {
@@ -89,13 +104,13 @@
                     "update": [
                             "internal_humantask_view"
                     ],
+                    "delete": [
+                            "internal_humantask_view"
+                    ],
                     "create": [
                             "internal_humantask_view"
                     ],
                     "read": [
-                            "internal_humantask_view"
-                    ],
-                    "delete": [
                             "internal_humantask_view"
                     ]
                 }
@@ -128,9 +143,6 @@
                 ],
                 "enabled": true,
                 "scopes": {
-                    "delete": [
-                            "internal_keystore_update"
-                    ],
                     "create": [
                             "internal_keystore_update"
                     ],
@@ -139,6 +151,9 @@
                     ],
                     "read": [
                             "internal_keystore_view"
+                    ],
+                    "delete": [
+                            "internal_keystore_update"
                     ]
                 }
             },
@@ -150,14 +165,14 @@
                     "update": [
                             "internal_email_mgt_update"
                     ],
+                    "delete": [
+                            "internal_email_mgt_delete"
+                    ],
                     "create": [
                             "internal_email_mgt_create"
                     ],
                     "read": [
                             "internal_email_mgt_view"
-                    ],
-                    "delete": [
-                            "internal_email_mgt_delete"
                     ]
                 }
             },
@@ -166,10 +181,10 @@
                 ],
                 "enabled": true,
                 "scopes": {
+                    "delete": [
+                    ],
                     "update": [
                             "internal_governance_update"
-                    ],
-                    "delete": [
                     ],
                     "read": [
                             "internal_governance_view"
@@ -186,11 +201,11 @@
                     "feature": [
                             "console:groups"
                     ],
-                    "update": [
-                            "internal_group_mgt_update"
-                    ],
                     "create": [
                             "internal_group_mgt_create"
+                    ],
+                    "update": [
+                            "internal_group_mgt_update"
                     ],
                     "read": [
                             "internal_user_mgt_view",
@@ -211,9 +226,6 @@
                     "delete": [
                             "internal_idp_delete"
                     ],
-                    "create": [
-                            "internal_idp_create"
-                    ],
                     "update": [
                             "internal_idp_update"
                     ],
@@ -222,6 +234,9 @@
                             "internal_idp_view",
                             "internal_role_mgt_view",
                             "internal_claim_meta_view"
+                    ],
+                    "create": [
+                            "internal_idp_create"
                     ],
                     "feature": [
                             "console:idps"
@@ -233,9 +248,6 @@
                 ],
                 "enabled": true,
                 "scopes": {
-                    "update": [
-                            "internal_oidc_scope_mgt_update"
-                    ],
                     "feature": [
                             "console:scopes:oidc"
                     ],
@@ -245,6 +257,9 @@
                     "read": [
                             "internal_oidc_scope_mgt_view",
                             "internal_claim_meta_view"
+                    ],
+                    "update": [
+                            "internal_oidc_scope_mgt_update"
                     ],
                     "delete": [
                             "internal_oidc_scope_mgt_delete"
@@ -276,14 +291,14 @@
                     "feature": [
                             "console:organizations"
                     ],
+                    "create": [
+                            "internal_organization_create"
+                    ],
                     "delete": [
                             "internal_organization_delete"
                     ],
                     "read": [
                             "internal_organization_view"
-                    ],
-                    "create": [
-                            "internal_organization_create"
                     ],
                     "update": [
                             "internal_organization_update"
@@ -303,12 +318,6 @@
                             "internal_identity_mgt_create",
                             "internal_identity_mgt_delete"
                     ],
-                    "create": [
-                            "internal_identity_mgt_view",
-                            "internal_identity_mgt_update",
-                            "internal_identity_mgt_create",
-                            "internal_identity_mgt_delete"
-                    ],
                     "delete": [
                             "internal_identity_mgt_view",
                             "internal_identity_mgt_update",
@@ -316,6 +325,12 @@
                             "internal_identity_mgt_delete"
                     ],
                     "update": [
+                            "internal_identity_mgt_view",
+                            "internal_identity_mgt_update",
+                            "internal_identity_mgt_create",
+                            "internal_identity_mgt_delete"
+                    ],
+                    "create": [
                             "internal_identity_mgt_view",
                             "internal_identity_mgt_update",
                             "internal_identity_mgt_create",
@@ -328,6 +343,12 @@
                 ],
                 "enabled": true,
                 "scopes": {
+                    "create": [
+                            "internal_role_mgt_create"
+                    ],
+                    "feature": [
+                            "console:roles"
+                    ],
                     "read": [
                             "internal_user_mgt_view",
                             "internal_role_mgt_view",
@@ -336,12 +357,6 @@
                     ],
                     "update": [
                             "internal_role_mgt_update"
-                    ],
-                    "create": [
-                            "internal_role_mgt_create"
-                    ],
-                    "feature": [
-                            "console:roles"
                     ],
                     "delete": [
                             "internal_role_mgt_delete"
@@ -353,6 +368,9 @@
                 ],
                 "enabled": true,
                 "scopes": {
+                    "create": [
+                            "internal_user_mgt_create"
+                    ],
                     "feature": [
                             "console:users"
                     ],
@@ -362,9 +380,6 @@
                     "update": [
                             "internal_user_mgt_update",
                             "internal_session_delete"
-                    ],
-                    "create": [
-                            "internal_user_mgt_create"
                     ],
                     "read": [
                             "internal_userstore_view",
@@ -386,14 +401,14 @@
                     "read": [
                             "internal_userstore_view"
                     ],
-                    "update": [
-                            "internal_userstore_update"
-                    ],
                     "delete": [
                             "internal_userstore_delete"
                     ],
                     "create": [
                             "internal_userstore_create"
+                    ],
+                    "update": [
+                            "internal_userstore_update"
                     ]
                 }
             }

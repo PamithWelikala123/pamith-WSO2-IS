@@ -50,9 +50,16 @@
                 and would be deleted during cleanup task -->
                 <CleanUpTimeout>40</CleanUpTimeout>
             </TempDataCleanup>
+            <SessionAndTempDataSeparation>
+                <Enable>false</Enable>
+            </SessionAndTempDataSeparation>
             <UserSessionMapping>
                 <Enable>true</Enable>
             </UserSessionMapping>
+            <SessionDataStorageOptimization>
+                <Enable>false</Enable>
+            </SessionDataStorageOptimization>
+            <CheckExistingEntryForDeleteOperationInsert>false</CheckExistingEntryForDeleteOperationInsert>
         </SessionDataPersist>
     </JDBCPersistenceManager>
 
@@ -232,6 +239,8 @@
         <OAuth2DeviceAuthzEPUrl>https://localhost:${carbon.management.port}/oauth2/device_authorize</OAuth2DeviceAuthzEPUrl>
         <!-- If enabled, resident Idp entity id will be honoured as the issuer location in OpenId Connect Discovery -->
         <UseEntityIdAsIssuerInOidcDiscovery>true</UseEntityIdAsIssuerInOidcDiscovery>
+        <!-- If enabled, hostname will be used to build the issuer instead of entity ID -->
+        <BuildIssuerWithHostname>false</BuildIssuerWithHostname>
 
         <!-- Default validity period for Authorization Code in seconds -->
         <AuthorizationCodeDefaultValidityPeriod>300</AuthorizationCodeDefaultValidityPeriod>
@@ -245,6 +254,8 @@
         <TimestampSkew>0</TimestampSkew>
         <!-- Enable renewal of refresh token for refresh_token grant -->
         <RenewRefreshTokenForRefreshGrant>true</RenewRefreshTokenForRefreshGrant>
+        <!-- Enable the authenticated user validation config for refresh grant -->
+        <ValidateAuthenticatedUserForRefreshGrant>false</ValidateAuthenticatedUserForRefreshGrant>
         <!-- Enable Extend renews refresh token expiry time -->
         <ExtendRenewedRefreshTokenExpiryTime>true</ExtendRenewedRefreshTokenExpiryTime>
         <!-- Process the token before storing it in database, e.g. encrypting -->
@@ -259,6 +270,26 @@
         <EnableClientSecretHash>false</EnableClientSecretHash>
         <!-- If the user is a federated, user will not be able to access claims from local userstore even if the username matches -->
         <MapFederatedUsersToLocal>false</MapFederatedUsersToLocal>
+
+        <!-- Supported Response Modes -->
+        <SupportedResponseModes>
+            <SupportedResponseMode>
+                <ResponseModeName>query</ResponseModeName>
+                <ResponseModeProviderClass>org.wso2.carbon.identity.oauth2.responsemode.provider.impl.QueryResponseModeProvider</ResponseModeProviderClass>
+            </SupportedResponseMode>
+            <SupportedResponseMode>
+                <ResponseModeName>fragment</ResponseModeName>
+                <ResponseModeProviderClass>org.wso2.carbon.identity.oauth2.responsemode.provider.impl.FragmentResponseModeProvider</ResponseModeProviderClass>
+            </SupportedResponseMode>
+            <SupportedResponseMode>
+                <ResponseModeName>form_post</ResponseModeName>
+                <ResponseModeProviderClass>org.wso2.carbon.identity.oauth2.responsemode.provider.impl.FormPostResponseModeProvider</ResponseModeProviderClass>
+            </SupportedResponseMode>
+        </SupportedResponseModes>
+
+        <DefaultResponseModeProviderClass>org.wso2.carbon.identity.oauth2.responsemode.provider.impl.DefaultResponseModeProvider</DefaultResponseModeProviderClass>
+
+
         <!-- Supported Response Types -->
         <SupportedResponseTypes>
             <SupportedResponseType>
@@ -305,45 +336,54 @@
             <SupportedGrantType>
                 <GrantTypeName>authorization_code</GrantTypeName>
                 <GrantTypeHandlerImplClass>org.wso2.carbon.identity.oauth2.token.handlers.grant.AuthorizationCodeGrantHandler</GrantTypeHandlerImplClass>
+                <PublicClientAllowed>true</PublicClientAllowed>
             </SupportedGrantType>
             <SupportedGrantType>
                 <GrantTypeName>password</GrantTypeName>
                 <GrantTypeHandlerImplClass>org.wso2.carbon.identity.oauth2.token.handlers.grant.PasswordGrantHandler</GrantTypeHandlerImplClass>
+                <PublicClientAllowed>true</PublicClientAllowed>
             </SupportedGrantType>
             <SupportedGrantType>
                 <GrantTypeName>refresh_token</GrantTypeName>
                 <GrantTypeHandlerImplClass>org.wso2.carbon.identity.oauth2.token.handlers.grant.RefreshGrantHandler</GrantTypeHandlerImplClass>
+                <PublicClientAllowed>true</PublicClientAllowed>
             </SupportedGrantType>
             <SupportedGrantType>
                 <GrantTypeName>client_credentials</GrantTypeName>
                 <GrantTypeHandlerImplClass>org.wso2.carbon.identity.oauth2.token.handlers.grant.ClientCredentialsGrantHandler</GrantTypeHandlerImplClass>
                 <IsRefreshTokenAllowed>false</IsRefreshTokenAllowed>
                 <IdTokenAllowed>false</IdTokenAllowed>
+                <PublicClientAllowed>false</PublicClientAllowed>
             </SupportedGrantType>
             <SupportedGrantType>
                 <GrantTypeName>urn:ietf:params:oauth:grant-type:saml2-bearer</GrantTypeName>
                 <GrantTypeHandlerImplClass>org.wso2.carbon.identity.oauth2.token.handlers.grant.saml.SAML2BearerGrantHandler</GrantTypeHandlerImplClass>
+                <PublicClientAllowed>true</PublicClientAllowed>
             </SupportedGrantType>
             <SupportedGrantType>
                 <GrantTypeName>iwa:ntlm</GrantTypeName>
                 <GrantTypeHandlerImplClass>org.wso2.carbon.identity.oauth2.token.handlers.grant.iwa.ntlm.NTLMAuthenticationGrantHandler</GrantTypeHandlerImplClass>
+                <PublicClientAllowed>true</PublicClientAllowed>
             </SupportedGrantType>
             <SupportedGrantType>
                 <GrantTypeName>urn:ietf:params:oauth:grant-type:jwt-bearer</GrantTypeName>
                 <GrantTypeHandlerImplClass>org.wso2.carbon.identity.oauth2.grant.jwt.JWTBearerGrantHandler</GrantTypeHandlerImplClass>
                 <GrantTypeValidatorImplClass>org.wso2.carbon.identity.oauth2.grant.jwt.JWTGrantValidator</GrantTypeValidatorImplClass>
                 <IsRefreshTokenAllowed>true</IsRefreshTokenAllowed>
+                <PublicClientAllowed>true</PublicClientAllowed>
             </SupportedGrantType>
             <SupportedGrantType>
                 <GrantTypeName>account_switch</GrantTypeName>
                 <GrantTypeHandlerImplClass>org.wso2.carbon.identity.user.account.association.handler.grant.AccountSwitchGrantHandler</GrantTypeHandlerImplClass>
                 <GrantTypeValidatorImplClass>org.wso2.carbon.identity.user.account.association.validator.grant.AccountSwitchGrantValidator</GrantTypeValidatorImplClass>
+                <PublicClientAllowed>true</PublicClientAllowed>
             </SupportedGrantType>
             <SupportedGrantType>
                 <GrantTypeName>urn:ietf:params:oauth:grant-type:device_code</GrantTypeName>
                 <GrantTypeHandlerImplClass>org.wso2.carbon.identity.oauth2.device.grant.DeviceFlowGrant</GrantTypeHandlerImplClass>
                 <GrantTypeValidatorImplClass>org.wso2.carbon.identity.oauth2.device.grant.DeviceFlowGrantValidator</GrantTypeValidatorImplClass>
                 <IdTokenAllowed>true</IdTokenAllowed>
+                <PublicClientAllowed>true</PublicClientAllowed>
             </SupportedGrantType>
         </SupportedGrantTypes>
 
@@ -392,6 +432,7 @@
         Supported versions: IS 5.8.1  onwards
         -->
         <ScopeValidationEnabledForAuthzCodeAndImplicitGrant>true</ScopeValidationEnabledForAuthzCodeAndImplicitGrant>
+        <ScopeValidationPreserveCaseSensitivity>false</ScopeValidationPreserveCaseSensitivity>
 
 
         <!-- Scope handlers list. The handlers registered here will be executed at the scope validation phase while
@@ -452,6 +493,11 @@
              -->
             <IATValidityPeriod>30</IATValidityPeriod>
             <EnableJWTCache>false</EnableJWTCache>
+
+            <!-- When enabling this configuration, you must enable 'Use user store domain in local subject identifier'.
+            configuration in the SP issuing the id token for exchange. If not, we will not be able to identify the
+            user store domain for the local user.
+             -->
         </JWTGrant>
 
         <SAML2Grant>
@@ -543,6 +589,11 @@
                 <EnableCibaProfile>false</EnableCibaProfile>
                 <EnableSecurityProfile>false</EnableSecurityProfile>
             </FAPI>
+
+            <!-- Configuration to allow the client id to be used as a logout parameter. -->
+            <OIDCLogoutParameters>
+                <UseClientID>false</UseClientID>
+            </OIDCLogoutParameters>
         </OpenIDConnect>
 
         <!-- OIDCSessionStateManager configuration -->
@@ -568,6 +619,17 @@
             <Enable>true</Enable>
             <PoolSize>0</PoolSize>
             <RetryCount>5</RetryCount>
+            <!-- Determines whether access tokens should be persisted in the database.
+                 Default: true. Set to false to enable the non-persistent access token feature. -->
+            <PersistAccessToken>true</PersistAccessToken>
+            <!-- Determines whether refresh tokens should be persisted in the database.
+                 Default: true. Set to false to enable the non-persistent refresh token feature.
+                 Note: This feature is only subject to use with non-persistent access token feature. -->
+            <PersistRefreshToken>true</PersistRefreshToken>
+            <!-- Applicable when non-persistent access tokens are enabled.
+                 Determines whether revoked access tokens should still be retained.
+                 Default: true. -->
+            <KeepRevokedAccessTokens>true</KeepRevokedAccessTokens>
         </TokenPersistence>
 
         <!--
@@ -604,6 +666,10 @@
 
         <PublishPasswordGrantLogin>false</PublishPasswordGrantLogin>
 
+        <PasswordGrant>
+            <UseShowAuthFailureReason></UseShowAuthFailureReason>
+        </PasswordGrant>
+
         <!--
         By enabling this property, application role permission will require to view the OAuth app in DCRM.
 
@@ -634,12 +700,61 @@
         -->
         <EnableJWTTokenValidationDuringIntrospection>true</EnableJWTTokenValidationDuringIntrospection>
 
+        <!-- Configuration for allowing users to hexify the x5t parameter in JWT token -->
+        <JWTX5tHexifyingRequired>true</JWTX5tHexifyingRequired>
+
+        <!-- Configuration for allowing users to enable the x5t#s256 parameter in JWT token -->
+
+        <!-- Configuration for allowing users to enable the x5t parameter in JWT token -->
 
 
+
+
+
+        <DropUnrequestedOIDCScopes>false</DropUnrequestedOIDCScopes>
 
         <!-- Configuration for allowing users to introspect tokens from other tenants. -->
         <AllowCrossTenantTokenIntrospection>false</AllowCrossTenantTokenIntrospection>
 
+        <AddTenantDomainToAccessToken>false</AddTenantDomainToAccessToken>
+
+
+        <!-- Configuration to enable setting local IDP generated AMR values with the values sent by the used idp. -->
+        <ReplaceDefaultAMRValuesWithIDPSentValues>false</ReplaceDefaultAMRValuesWithIDPSentValues>
+
+        <TokenBindingReference>
+            <RevokeAllSSOTokens></RevokeAllSSOTokens>
+        </TokenBindingReference>
+
+        <KeepOIDCScopesInConsentURL></KeepOIDCScopesInConsentURL>
+
+       <!--
+       By enabling this config, error messages returned with an invalid client id will not include the client id.
+       Default value : false
+       -->
+
+       <ReturnRolesFromGroupsInToken>false</ReturnRolesFromGroupsInToken>
+       <!--
+           Disable this property to use the updated session-bound token behavior for OAuth tokens.
+           Default value : true
+       -->
+       <EnableLegacySessionBoundTokenBehaviour>true</EnableLegacySessionBoundTokenBehaviour>
+       <!--
+           Enable this property to allow session bound tokens even after the idle session expiry.
+           Default value : false
+       -->
+       <AllowSessionBoundTokensAfterIdleSessionExpiry>false</AllowSessionBoundTokensAfterIdleSessionExpiry>
+
+        <!--
+            Enable this property to enforce literal characters in OAuth callback URLs.
+            Default value : false
+        -->
+        <Callback>
+            <EnforceLiteralCharacters>false</EnforceLiteralCharacters>
+        </Callback>
+        <HashScopes>
+            <SkipTrimming>false</SkipTrimming>
+        </HashScopes>
     </OAuth>
 
     <RestApiAuthentication>
@@ -653,6 +768,7 @@
     -->
     <AdaptiveAuth>
    	    <ScriptEngine></ScriptEngine>
+   	    <LimitScriptEngineCreation>false</LimitScriptEngineCreation>
     </AdaptiveAuth>
 
     <MultifactorAuthentication>
@@ -710,7 +826,10 @@
         <SAML2AuthenticationRequestValidityPeriod>5</SAML2AuthenticationRequestValidityPeriod>
         <SAMLSPCertificateExpiryValidationEnabled>true</SAMLSPCertificateExpiryValidationEnabled>
         <SAMLIdpInitLogoutResponseSigningEnabled>false</SAMLIdpInitLogoutResponseSigningEnabled>
+        <SAMLValidateAssertionConsumerURLForSignedRequests>false</SAMLValidateAssertionConsumerURLForSignedRequests>
+        <SendSAMLAuthFailureResponseToSP>false</SendSAMLAuthFailureResponseToSP>
         <SAML2AuthnRequestsSigningEnabled>false</SAML2AuthnRequestsSigningEnabled>
+        <EnableSAMLErrorResponseSigning>false</EnableSAMLErrorResponseSigning>
         <SAMLAssertionEncyptWithAppCert>true</SAMLAssertionEncyptWithAppCert>
     </SSOService>
 
@@ -745,6 +864,7 @@
         <TokenStoreClassName>org.wso2.carbon.identity.sts.passive.utils.NoPersistenceTokenStore</TokenStoreClassName>
         <SLOHostNameVerificationEnabled>true</SLOHostNameVerificationEnabled>
         <DisableAppliesToInPassiveSTSResponse>false</DisableAppliesToInPassiveSTSResponse>
+        <EnableLogoutWreplyValidation>false</EnableLogoutWreplyValidation>
     </PassiveSTS>
 
     <EntitlementSettings>
@@ -759,6 +879,9 @@
             <!-- Enable this element to mention the host-name of your IS machine -->
             <ThriftHostName>${carbon.host}</ThriftHostName>
         </ThirftBasedEntitlementConfig>
+        <XacmlPolicyStatus>
+            <UseLastStatusOnly>false</UseLastStatusOnly>
+        </XacmlPolicyStatus>
     </EntitlementSettings>
 
     <SCIM>
@@ -775,8 +898,8 @@
                 <Property name="Priority">5</Property>
             </Authenticator>
             <Authenticator class="org.wso2.carbon.identity.scim.provider.auth.OAuthHandler">
-                <Property name="Priority">10</Property>
                 <Property name="AuthorizationServer">local://services</Property>
+                <Property name="Priority">10</Property>
             </Authenticator>
 
             <!-- Flag to indicate advanced complex multiValued attributes support enabled or not.
@@ -785,6 +908,9 @@
             -->
             <ComplexMultiValuedAttributeSupportEnabled>false</ComplexMultiValuedAttributeSupportEnabled>
         </SCIMAuthenticators>
+
+        <!-- Restrict federated users from accessing the endpoint -->
+        <RestrictFederatedUserAccess>false</RestrictFederatedUserAccess>
     </SCIM>
 
     <SCIM2>
@@ -864,6 +990,58 @@
         -->
         <ConsiderTotalRecordsForTotalResultOfLDAP>false</ConsiderTotalRecordsForTotalResultOfLDAP>
 
+        <!--
+            If you want to get the error code appended to the password policy violation error detail,
+            then enable this property value.
+            Default value : false
+            Supported versions : IS 6.0.0 onwards
+        -->
+        <!--
+            Configuration to specify which claims should be blocked from being updating in the
+            SCIM2 /Me endpoint for better security and privacy.
+        -->
+        <Me>
+            <!--
+                List of claims that are blocked from being updating via SCIM2/Me endpoint.
+            -->
+            <BlockedClaims>
+                <BlockedClaim>http://wso2.org/claims/identity/failedLoginAttempts</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/failedLoginAttemptsBeforeSuccess</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/failedLoginLockoutCount</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/failedPasswordRecoveryAttempts</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/failedSMSOTPAttempts</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/failedTOTPAttempts</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/failedEmailOTPAttempts</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/failedBackupCodeAttempts</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/accountLocked</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/unlockTime</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/accountDisabled</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/emailVerified</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/phoneVerified</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/isLiteUser</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/totpEnabled</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/backupCodeEnabled</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/enabledAuthenticators</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/accountState</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/lastLoginTime</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/lastLogonTime</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/lastPasswordUpdateTime</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/lockedReason</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/isReadOnlyUser</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/oneTimePassword</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/managedOrg</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/passwordExpiryTime</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/sharedType</BlockedClaim>
+                <BlockedClaim>http://wso2.org/claims/identity/failedPushAuthAttempts</BlockedClaim>
+            </BlockedClaims>
+
+            <!--
+                Extended list of claims that are blocked from being updating via SCIM2/Me endpoint.
+                This provides additional blocking configuration for more granular control.
+                Default: Empty (no claims are blocked)
+            -->
+            <ExtendedBlockedClaims></ExtendedBlockedClaims>
+        </Me>
     </SCIM2>
 
       <Recovery>
@@ -887,6 +1065,13 @@
                 <ExpiryTime>
                     <smsOtp>1</smsOtp>
                 </ExpiryTime>
+                <OTP>
+                    <SendOTPInEmail>false</SendOTPInEmail>
+                    <UseUppercaseInOtp></UseUppercaseInOtp>
+                    <UseLowercaseInOtp></UseLowercaseInOtp>
+                    <UseNumericInOtp></UseNumericInOtp>
+                    <OTPLength>6</OTPLength>
+                </OTP>
                 <smsOtp>
                     <Regex>[a-zA-Z0-9]{6}</Regex>
                 </smsOtp>
@@ -934,6 +1119,7 @@
                 questions.
              -->
             <MinQuestionsToAnswer>1</MinQuestionsToAnswer>
+            <SkipSendingQuestionsInUrl>false</SkipSendingQuestionsInUrl>
         </Question>
         <ExpiryTime>1440</ExpiryTime>
         <NotifySuccess>false</NotifySuccess>
@@ -948,7 +1134,8 @@
         <NotifyUserExistence>false</NotifyUserExistence>
         <!--Whether to notify the user if the user account is locked/disabled-->
         <NotifyUserAccountStatus>false</NotifyUserAccountStatus>
-        <CallbackRegex>[${carbon.protocol}://${carbon.host}:${carbon.management.port}].*[/authenticationendpoint/login.do]*</CallbackRegex>
+        <HideUserExistence>false</HideUserExistence>
+        <CallbackRegex>${carbon.protocol}:\/\/${carbon.host}:${carbon.management.port}\/.*</CallbackRegex>
         <ErrorMessage>
             <EnableDetailedErrorMessages>false</EnableDetailedErrorMessages>
         </ErrorMessage>
@@ -967,6 +1154,13 @@
 
     <EmailVerification>
         <Enable>false</Enable>
+        <OTP>
+            <SendOTPInEmail>false</SendOTPInEmail>
+            <UseUppercaseInOtp></UseUppercaseInOtp>
+            <UseLowercaseInOtp></UseLowercaseInOtp>
+            <UseNumericInOtp></UseNumericInOtp>
+            <OTPLength>6</OTPLength>
+        </OTP>
         <ExpiryTime>1440</ExpiryTime>
         <LockOnCreation>true</LockOnCreation>
         <Notification>
@@ -977,6 +1171,7 @@
             <PasswordGenerator>org.wso2.carbon.user.mgt.common.DefaultPasswordGenerator</PasswordGenerator>
             <DisableRandomValueForCredentials>false</DisableRandomValueForCredentials>
         </AskPassword>
+        <DisableNotifyUnlockState>false</DisableNotifyUnlockState>
     </EmailVerification>
 
     <TenantRegistrationVerification>
@@ -987,6 +1182,16 @@
 
     <SelfRegistration>
         <Enable>false</Enable>
+        <OTP>
+            <SendOTPInEmail>false</SendOTPInEmail>
+            <UseUppercaseInOtp></UseUppercaseInOtp>
+            <UseLowercaseInOtp></UseLowercaseInOtp>
+            <UseNumericInOtp></UseNumericInOtp>
+            <OTPLength>6</OTPLength>
+        </OTP>
+        <SMSOTP>
+            <Regex>[a-zA-Z0-9]{6}</Regex>
+        </SMSOTP>
         <EnableAccountLockForVerifiedPreferredChannel>true</EnableAccountLockForVerifiedPreferredChannel>
         <API>
             <EnableDetailedResponseBody>false</EnableDetailedResponseBody>
@@ -1021,6 +1226,13 @@
             <SMSOTP>
                 <ExpiryTime>1</ExpiryTime>
             </SMSOTP>
+            <OTP>
+                <SendOTPInEmail>false</SendOTPInEmail>
+                <UseUppercaseInOtp></UseUppercaseInOtp>
+                <UseLowercaseInOtp></UseLowercaseInOtp>
+                <UseNumericInOtp></UseNumericInOtp>
+                <OTPLength>6</OTPLength>
+            </OTP>
         </VerificationCode>
         <CallbackRegex>.*</CallbackRegex>
         <ResendVerificationOnUserExistence>false</ResendVerificationOnUserExistence>
@@ -1052,6 +1264,13 @@
                 </VerificationCode>
              </VerificationOnUpdate>
         </Claim>
+        <OTP>
+            <SendOTPInEmail>false</SendOTPInEmail>
+            <UseUppercaseInOtp></UseUppercaseInOtp>
+            <UseLowercaseInOtp></UseLowercaseInOtp>
+            <UseNumericInOtp></UseNumericInOtp>
+            <OTPLength>6</OTPLength>
+        </OTP>
         <!-- When updating the claim value, the verification notification can be controlled by sending an additional
         temporary claim ('verifyEmail'/'verifyMobile') along with the update request. To enable this option,
         'UseVerifyClaim' should be set to true. -->
@@ -1059,10 +1278,12 @@
           <!-- When updating the claim value, it can be validated against the provided regex pattern.
           To enable this option,'EnableUserClaimInputRegexValidation' should be set to true. -->
           <EnableUserClaimInputRegexValidation>true</EnableUserClaimInputRegexValidation>
+        <RestrictImmutableLocalClaimUpdate>true</RestrictImmutableLocalClaimUpdate>
     </UserClaimUpdate>
 
      <AccountSuspension>
         <UseIdentityClaims>true</UseIdentityClaims>
+        <ExcludeDisabledLockedUsers></ExcludeDisabledLockedUsers>
      </AccountSuspension>
 
      <SCIM2MultiAttributeFiltering>
@@ -1109,10 +1330,16 @@
         to returns all the unmapped roles.
     -->
 
-        <FederatedRoleManagement>
+    <FederatedRoleManagement>
+        <!--
+            This configuration is used to send only the mapped local roles.
+            The default value of the configuration is set to true.
+            Disabling this configuration is only recommended for the backward compatibility with the previous behaviour
+            of IDP role to local role mappings if needed.
+        -->
             <ReturnOnlyMappedLocalRoles>false</ReturnOnlyMappedLocalRoles>
             <ReturnManuallyAddedLocalRoles>false</ReturnManuallyAddedLocalRoles>
-        </FederatedRoleManagement>
+    </FederatedRoleManagement>
 
     <EnableAskPasswordAdminUI>true</EnableAskPasswordAdminUI>
 
@@ -1142,6 +1369,7 @@
 
     <JITProvisioning>
         <UserNameProvisioningUI>/accountrecoveryendpoint/register.do</UserNameProvisioningUI>
+        <AutofillUsernameFieldWithSubjectAttribute>true</AutofillUsernameFieldWithSubjectAttribute>
         <PasswordProvisioningUI>/accountrecoveryendpoint/signup.do</PasswordProvisioningUI>
         <EnableEnhancedFeature>false</EnableEnhancedFeature>
         <!-- Claims which must not delete during the syncing process of existing claim mappings with IDP claim mappings
@@ -1155,7 +1383,8 @@
                 <ClaimURI>http://wso2.org/claims/modified</ClaimURI>
                 <ClaimURI>http://wso2.org/claims/groups</ClaimURI>
         </IndelibleClaims>
-
+        <AllowAssociatingToExistingUser>true</AllowAssociatingToExistingUser>
+        <RetainEmailDomainOnProvisioning>false</RetainEmailDomainOnProvisioning>
     </JITProvisioning>
 
     <!--Application management service configurations-->
@@ -1523,12 +1752,17 @@
 
     <EnableSessionNonceCookie>true</EnableSessionNonceCookie>
 
+    <!-- Adds whitelisted authenticators to the SessionNonceCookie if they are defined -->
+
     <!-- Config to enable performing validations for expired authentication context cache entry. -->
     <EnableAuthenticationContextExpiryValidation>true</EnableAuthenticationContextExpiryValidation>
 
 
 
     <ResourceAccessControl default-access="deny">
+        <Resource context="(.*)/((\.+)|(.*;+.*)|%2e.*)/(.*)" secured="true" http-method="all" >
+            <Permissions>/</Permissions>
+        </Resource>
         <Resource context="(.*)/lsp/(.*)" secured="true" http-method="all"/>
         <Resource context="(.*)" secured="false" http-method="OPTIONS"/>
         <Resource context="/" secured="false" http-method="GET"/>
@@ -1601,19 +1835,19 @@
             <Scopes>internal_config_mgt_delete</Scopes>
         </Resource>
 
-        <Resource context="(.*)/api/server/v1/notification-senders/(.*)" secured="true" http-method="POST">
+        <Resource context="(.*)/api/server/v(.*)/notification-senders/(.*)" secured="true" http-method="POST">
             <Permissions>/permission/admin/manage/identity/configmgt/add</Permissions>
             <Scopes>internal_config_mgt_add</Scopes>
         </Resource>
-        <Resource context="(.*)/api/server/v1/notification-senders/(.*)" secured="true" http-method="PUT">
+        <Resource context="(.*)/api/server/v(.*)/notification-senders/(.*)" secured="true" http-method="PUT">
             <Permissions>/permission/admin/manage/identity/configmgt/update</Permissions>
             <Scopes>internal_config_mgt_update</Scopes>
         </Resource>
-        <Resource context="(.*)/api/server/v1/notification-senders/(.*)" secured="true" http-method="GET">
+        <Resource context="(.*)/api/server/v(.*)/notification-senders/(.*)" secured="true" http-method="GET">
             <Permissions>/permission/admin/manage/identity/configmgt/view</Permissions>
             <Scopes>internal_config_mgt_view</Scopes>
         </Resource>
-        <Resource context="(.*)/api/server/v1/notification-senders/(.*)" secured="true" http-method="DELETE">
+        <Resource context="(.*)/api/server/v(.*)/notification-senders/(.*)" secured="true" http-method="DELETE">
             <Permissions>/permission/admin/manage/identity/configmgt/delete</Permissions>
             <Scopes>internal_config_mgt_delete</Scopes>
         </Resource>
@@ -1664,6 +1898,11 @@
         <Resource context="(.*)/api/server/v1/branding-preference(.*)" secured="true" http-method="DELETE">
             <Permissions>/permission/admin/manage/identity/applicationmgt/update</Permissions>
             <Scopes>internal_application_mgt_update</Scopes>
+        </Resource>
+        
+         <!-- Consumption Data Export API -->
+        <Resource context="(.*)/api/server/v1/export-consumption(.*)" secured="true" http-method="GET">
+            <Permissions>/permission/admin</Permissions>
         </Resource>
 
         <Resource context="(.*)/api/server/v1/validation-rules(.*)" secured="true" http-method="GET">
@@ -2359,6 +2598,21 @@
     -->
     <EnableLegacySaaSAuthentication>false</EnableLegacySaaSAuthentication>
 
+    <!--
+        SaaS application configurations.
+        Note: SaaS applications are deprecated as of WSO2 Identity Server 7.0.0.
+        These configurations are provided solely for backward compatibility.
+    -->
+    <SaaS>
+        <!--
+            Controls whether cross-tenant operations are permitted within adaptive authentication scripts for SaaS applications.
+            When set to 'false', cross-tenant user operations will be blocked.
+            WARNING: Enabling this introduces a known security risk by allowing adaptive scripts to operate on users from other tenants.
+            Default: false.
+        -->
+        <EnableCrossTenantOperations>false</EnableCrossTenantOperations>
+    </SaaS>
+
     <EnablePerUserFunctionalityLocking>false</EnablePerUserFunctionalityLocking>
 
     <TenantContextsToRewrite>
@@ -2471,6 +2725,10 @@
             </HTTPProxy>
             <!-- Configuration for allowing users to get Previous KID value generated using SHA-1 algo from the JWKS endpoint -->
             <AddPreviousVersionKID>false</AddPreviousVersionKID>
+            <!-- Configuration for allowing users to hexify the x5t parameter in JWKS response -->
+            <IsThumbprintHexifyRequired>true</IsThumbprintHexifyRequired>
+            <!-- Configuration for allowing users to enable x5c parameter in JWKS response -->
+            <EnableX5CInResponse>true</EnableX5CInResponse>
         </JWKSEndpoint>
     </JWTValidatorConfigs>
 
@@ -2520,6 +2778,12 @@
         <AuthenticatorNameInAuthConfig>
             <Enable>true</Enable>
         </AuthenticatorNameInAuthConfig>
+
+        <!-- Whether to use primary key store as a fallback if signature validation fails with context keystore -->
+        <AllowCookieValidationWithPrimaryKeyStore></AllowCookieValidationWithPrimaryKeyStore>
+        <RuntimeClaims>
+            <EnablePreviousUserScopedAccess>false</EnablePreviousUserScopedAccess>
+        </RuntimeClaims>
     </AdaptiveAuth>
 
     <!--Intermediate certificate validation for certificate based requests-->
@@ -2539,6 +2803,13 @@
 
     <!--This configuration is used for X509 Certificate based authentication. -->
 
+    <X509>
+        <!--During ssl termination at LB, the X509 certificate is passed over the HTTP header. This configuration
+        provides the facility to configure HTTP request header name which is configured at LB.  -->
+        <TrustedCertificateValidationEnabled>true</TrustedCertificateValidationEnabled>
+        <TrustedCertificates>
+        </TrustedCertificates>
+    </X509>
 
     <!-- This configuration specifies the claims that should be logged to "audit.log" upon changes. -->
 
@@ -2582,6 +2853,7 @@
 
     <MaximumItemsPerPage>100</MaximumItemsPerPage>
     <DefaultItemsPerPage>15</DefaultItemsPerPage>
+    <MaximumUsersListPerRole>1000</MaximumUsersListPerRole>
 
     <UserFiltering>
         <ShowDisplayName>false</ShowDisplayName>
@@ -2662,6 +2934,9 @@
 
     <CommonAuthCallerPath>
         <EnableValidation>true</EnableValidation>
+        <EnableNestedRedirectParams>false</EnableNestedRedirectParams>
+        % if common_auth_caller_path.enable_fallback_to_default_on_no_return_url is defined %}
+        <EnableFallbackToDefaultOnNoReturnUrl></EnableFallbackToDefaultOnNoReturnUrl>
     </CommonAuthCallerPath>
 
     <!-- Cookies to invalidate during authentication flow failures. -->
@@ -2687,6 +2962,7 @@
 
 
 
+    
     <!-- Configuration to show the pending user information during the authentication failure attempts. -->
     <ShowPendingUserInformation>true</ShowPendingUserInformation>
 
@@ -2695,5 +2971,83 @@
     <!-- to be used in the case where branding configs are not defined by the tenant users. -->
     <OrganizationLevelEmailBrandingFallbacks>
     </OrganizationLevelEmailBrandingFallbacks>
+
+    <!-- Configuration settings for the API responses -->
+    <APIResponse>
+        <!-- When set to true, it configures the system to return an unauthorized status code (401) in the API response
+         if a request fails due to the account being locked.-->
+        <SetAccountLockUnauthorizedStatusCode>false</SetAccountLockUnauthorizedStatusCode>
+        <!-- When set to true, this enables sending a specific authentication failure message in the API response
+         when an account is locked. -->
+        <SetAccountLockAuthFailureReason>false</SetAccountLockAuthFailureReason>
+    </APIResponse>
+
+    <!-- Configuration settings for the request parameters.  -->
+    <RequestParameters>
+        <AllowSensitiveDataInURL>true</AllowSensitiveDataInURL>
+        <AllowSensitiveDataInBasicAuth>false</AllowSensitiveDataInBasicAuth>
+    </RequestParameters>
+
+    <AdminServices>
+        <TOTPAdminService>
+            <SelfOperations>
+                <Enabled>false</Enabled>
+            </SelfOperations>
+            <Permission>/permission/admin/manage/identity/usermgt/update</Permission>
+        </TOTPAdminService>
+        <ApplicationMgtAdminService>
+            <IdpSecretsRetrievalPermission>/permission/admin/manage/identity/idpmgt/view</IdpSecretsRetrievalPermission>
+        </ApplicationMgtAdminService>
+        <UserManagementWorkflowService>
+            <WorkflowServicePermission>/permission/admin/manage/identity/workflow/association/view</WorkflowServicePermission>
+        </UserManagementWorkflowService>
+    </AdminServices>
+
+    <!-- This configuration is to indicate whether the user session management APIs should return entries filtered by unique session IDs. -->
+    <FilterByUniqueSessionIdForUser></FilterByUniqueSessionIdForUser>
+
+    <ClientCertBasedAuthentication enable="false">
+
+
+
+    </ClientCertBasedAuthentication>
+    <Recovery>
+        <V09Api>
+            <IncludeDisplayOrderPropertyInClaims>false</IncludeDisplayOrderPropertyInClaims>
+        </V09Api>
+    </Recovery>
+    <PASTRCookieMaxAge>-1</PASTRCookieMaxAge>
+    <EnableSecretTypeEndpoint>false</EnableSecretTypeEndpoint>
+    <MarkStepCompletedOnInterrupt>true</MarkStepCompletedOnInterrupt>
+
+    <!--
+        Allowed property names in an H2 secondary user store connection URL. Any name not listed is
+        rejected, because H2 executes connection URL properties. The list is in default.json, under
+        user_store_mgt.connection_url_validation.default_allowed_properties.
+
+        To allow more, without replacing the defaults:
+
+        [user_store_mgt.connection_url_validation]
+        allowed_properties = ["COLLATION"]
+    -->
+    <ConnectionURLValidation>
+        <AllowedProperty>CREATE</AllowedProperty>
+        <AllowedProperty>IFEXISTS</AllowedProperty>
+        <AllowedProperty>DB_CLOSE_ON_EXIT</AllowedProperty>
+        <AllowedProperty>DB_CLOSE_DELAY</AllowedProperty>
+        <AllowedProperty>AUTO_RECONNECT</AllowedProperty>
+        <AllowedProperty>NETWORK_TIMEOUT</AllowedProperty>
+        <AllowedProperty>LOCK_TIMEOUT</AllowedProperty>
+        <AllowedProperty>QUERY_TIMEOUT</AllowedProperty>
+        <AllowedProperty>MODE</AllowedProperty>
+    </ConnectionURLValidation>
+    <IdentityConfigParser>
+        <SecureVaultConfig>
+            <Resolve>false</Resolve>
+        </SecureVaultConfig>
+    </IdentityConfigParser>
+    <TenantLevelAuthenticationConfigForAuthSequence></TenantLevelAuthenticationConfigForAuthSequence>
+
+    <EnableBasicAuthHandler>true</EnableBasicAuthHandler>
 
 </Server>

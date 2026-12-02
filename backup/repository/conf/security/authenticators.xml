@@ -38,12 +38,12 @@
         <Priority>10</Priority>
         <Config>
             <Parameter name="ServiceProviderID">carbonServer</Parameter>
-            <Parameter name="IdentityProviderSSOServiceURL">https://localhost:${carbon.management.port}/samlsso</Parameter>
             <Parameter name="IsSuperAdminRoleRequired">false</Parameter>
             <Parameter name="NameIDPolicyFormat">urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified</Parameter>
+            <Parameter name="JITUserProvisioningEnabled">false</Parameter>
+            <Parameter name="IdentityProviderSSOServiceURL">https://localhost:${carbon.management.port}/samlsso</Parameter>
             <Parameter name="AssertionConsumerServiceURL">https://localhost:${carbon.management.port}/acs</Parameter>
             <Parameter name="LoginPage">/carbon/admin/login.jsp</Parameter>
-            <Parameter name="JITUserProvisioningEnabled">false</Parameter>
 	    </Config>
     </Authenticator>
 

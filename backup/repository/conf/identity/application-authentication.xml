@@ -80,33 +80,26 @@
         </AuthenticatorConfig>
     -->
     <AuthenticatorConfigs>
+        <AuthenticatorConfig name="BasicAuthenticator" enabled="true">
+            <Parameter name="redirectToRetryPageOnAccountLock">false</Parameter>
+            <Parameter name="AuthMechanism">basic</Parameter>
+            <Parameter name="Tags">Username-Password</Parameter>
+        </AuthenticatorConfig>
         <AuthenticatorConfig name="SMSOTP" enabled="true">
             <Parameter name="SMSOTPMandatory">false</Parameter>
             <Parameter name="SendOTPDirectlyToMobile">false</Parameter>
             <Parameter name="MobileNumberRegPage">authenticationendpoint/mobile.jsp</Parameter>
+            <Parameter name="enable_payload_encoding_for_sms_otp">true</Parameter>
+            <Parameter name="SMSOTPAuthenticationEndpointURL">authenticationendpoint/smsOtp.jsp</Parameter>
+            <Parameter name="BackupCode">true</Parameter>
             <Parameter name="SMSOTPEnableByUserClaim">true</Parameter>
             <Parameter name="CaptureAndUpdateMobileNumber">true</Parameter>
             <Parameter name="ResendEnable">true</Parameter>
-            <Parameter name="enable_payload_encoding_for_sms_otp">true</Parameter>
             <Parameter name="redirectToMultiOptionPageOnFailure">false</Parameter>
-            <Parameter name="SMSOTPAuthenticationEndpointURL">authenticationendpoint/smsOtp.jsp</Parameter>
-            <Parameter name="BackupCode">true</Parameter>
             <Parameter name="Tags">MFA</Parameter>
             <Parameter name="SMSOTPAuthenticationEndpointErrorPage">authenticationendpoint/smsOtpError.jsp</Parameter>
+            <Parameter name="TokenExpiryTime">300</Parameter>
             <Parameter name="RetryEnable">true</Parameter>
-        </AuthenticatorConfig>
-        <AuthenticatorConfig name="BasicAuthenticator" enabled="true">
-            <Parameter name="redirectToRetryPageOnAccountLock">false</Parameter>
-            <Parameter name="Tags">Username-Password</Parameter>
-            <Parameter name="AuthMechanism">basic</Parameter>
-        </AuthenticatorConfig>
-        <AuthenticatorConfig name="GoogleOIDCAuthenticator" enabled="true">
-            <Parameter name="EnableCSRFValidationForGOT">true</Parameter>
-            <Parameter name="GoogleAuthzEndpoint">https://accounts.google.com/o/oauth2/auth</Parameter>
-            <Parameter name="GoogleUserInfoEndpoint">https://www.googleapis.com/oauth2/v3/userinfo</Parameter>
-            <Parameter name="Tags">Social-Login</Parameter>
-            <Parameter name="RestrictedBrowsersForGOT">[safari]</Parameter>
-            <Parameter name="GoogleTokenEndpoint">https://accounts.google.com/o/oauth2/token</Parameter>
         </AuthenticatorConfig>
         <AuthenticatorConfig name="backup-code-authenticator" enabled="true">
             <Parameter name="Tags">MFA</Parameter>
@@ -115,31 +108,37 @@
             <Parameter name="authenticationMandatory">true</Parameter>
             <Parameter name="BackupCodeAuthenticationEndpointErrorPage">authenticationendpoint/backup_code_error.do</Parameter>
         </AuthenticatorConfig>
-        <AuthenticatorConfig name="IdentifierExecutor" enabled="true">
-            <Parameter name="ValidateUsername">false</Parameter>
+        <AuthenticatorConfig name="totp" enabled="true">
+            <Parameter name="encodingMethod">Base32</Parameter>
+            <Parameter name="HideUserStoreFromDisplayInQRUrl">false</Parameter>
+            <Parameter name="useEventHandlerBasedEmailSender">true</Parameter>
+            <Parameter name="TOTPAuthenticationEndpointErrorPage">authenticationendpoint/totp_error.do</Parameter>
+            <Parameter name="secondaryUserstore">primary</Parameter>
+            <Parameter name="EnableAccountLockingForFailedAttempts">true</Parameter>
+            <Parameter name="authenticationMandatory">true</Parameter>
+            <Parameter name="AllowSendingVerificationCodeByEmail">false</Parameter>
+            <Parameter name="timeStepSize">30</Parameter>
+            <Parameter name="TOTPAuthenticationEndpointURL">authenticationendpoint/totp.do</Parameter>
+            <Parameter name="usecase">local</Parameter>
+            <Parameter name="TOTPAuthenticationEndpointEnableTOTPPage">authenticationendpoint/totp_enroll.do</Parameter>
+            <Parameter name="Tags">MFA</Parameter>
+            <Parameter name="windowSize">3</Parameter>
+            <Parameter name="redirectToMultiOptionPageOnFailure">false</Parameter>
+            <Parameter name="enrolUserInAuthenticationFlow">true</Parameter>
+            <Parameter name="PreventTOTPCodeReuse">false</Parameter>
+        </AuthenticatorConfig>
+        <AuthenticatorConfig name="GoogleOIDCAuthenticator" enabled="true">
+            <Parameter name="GoogleAuthzEndpoint">https://accounts.google.com/o/oauth2/auth</Parameter>
+            <Parameter name="GoogleTokenEndpoint">https://accounts.google.com/o/oauth2/token</Parameter>
+            <Parameter name="EnableCSRFValidationForGOT">true</Parameter>
+            <Parameter name="GoogleUserInfoEndpoint">https://www.googleapis.com/oauth2/v3/userinfo</Parameter>
+            <Parameter name="Tags">Social-Login</Parameter>
+            <Parameter name="RestrictedBrowsersForGOT">[safari]</Parameter>
         </AuthenticatorConfig>
         <AuthenticatorConfig name="MobileConnectAuthenticator" enabled="true">
             <Parameter name="MCDiscoveryAPIURL">https://discover.mobileconnect.io/gsma/v2/discovery/</Parameter>
             <Parameter name="redirectToMultiOptionPageOnFailure">false</Parameter>
             <Parameter name="MCAuthenticationEndpointURL">mobileconnectauthenticationendpoint/mobileconnect.jsp</Parameter>
-        </AuthenticatorConfig>
-        <AuthenticatorConfig name="totp" enabled="true">
-            <Parameter name="timeStepSize">30</Parameter>
-            <Parameter name="encodingMethod">Base32</Parameter>
-            <Parameter name="TOTPAuthenticationEndpointURL">authenticationendpoint/totp.do</Parameter>
-            <Parameter name="HideUserStoreFromDisplayInQRUrl">false</Parameter>
-            <Parameter name="useEventHandlerBasedEmailSender">true</Parameter>
-            <Parameter name="usecase">local</Parameter>
-            <Parameter name="TOTPAuthenticationEndpointErrorPage">authenticationendpoint/totp_error.do</Parameter>
-            <Parameter name="secondaryUserstore">primary</Parameter>
-            <Parameter name="TOTPAuthenticationEndpointEnableTOTPPage">authenticationendpoint/totp_enroll.do</Parameter>
-            <Parameter name="Tags">MFA</Parameter>
-            <Parameter name="EnableAccountLockingForFailedAttempts">true</Parameter>
-            <Parameter name="authenticationMandatory">true</Parameter>
-            <Parameter name="AllowSendingVerificationCodeByEmail">false</Parameter>
-            <Parameter name="windowSize">3</Parameter>
-            <Parameter name="redirectToMultiOptionPageOnFailure">false</Parameter>
-            <Parameter name="enrolUserInAuthenticationFlow">true</Parameter>
         </AuthenticatorConfig>
         <AuthenticatorConfig name="FIDOAuthenticator" enabled="true">
             <Parameter name="Fido2Auth">/authenticationendpoint/fido2-auth.jsp</Parameter>
@@ -147,57 +146,41 @@
             <Parameter name="FidoAuth">/authenticationendpoint/fido-auth.jsp</Parameter>
         </AuthenticatorConfig>
         <AuthenticatorConfig name="EmailOTP" enabled="true">
-            <Parameter name="GmailAuthTokenType">Bearer</Parameter>
             <Parameter name="SendgridEmailEndpoint">https://api.sendgrid.com/api/mail.send.json</Parameter>
             <Parameter name="SendgridAPIKey">sendgridAPIKeyValue</Parameter>
+            <Parameter name="GmailClientId">gmailClientIdValue</Parameter>
+            <Parameter name="EmailOTPAuthenticationEndpointErrorPage">authenticationendpoint/email_otp_error.do</Parameter>
+            <Parameter name="SendgridAuthTokenType">Bearer</Parameter>
+            <Parameter name="GmailAuthTokenType">Bearer</Parameter>
             <Parameter name="apiKeyHeaderRequiredAPIs">Sendgrid</Parameter>
             <Parameter name="GmailClientSecret">gmailClientSecretValue</Parameter>
             <Parameter name="Tags">MFA</Parameter>
             <Parameter name="redirectToMultiOptionPageOnFailure">false</Parameter>
             <Parameter name="SendgridFormData">sendgridFormDataValue</Parameter>
-            <Parameter name="GmailClientId">gmailClientIdValue</Parameter>
-            <Parameter name="EmailOTPAuthenticationEndpointErrorPage">authenticationendpoint/email_otp_error.do</Parameter>
             <Parameter name="accessTokenRequiredAPIs">Gmail</Parameter>
             <Parameter name="useEventHandlerBasedEmailSender">true</Parameter>
             <Parameter name="GmailTokenEndpoint">https://www.googleapis.com/oauth2/v3/token</Parameter>
             <Parameter name="EmailAddressRequestPage">authenticationendpoint/email_capture.do</Parameter>
             <Parameter name="EMAILOTPAuthenticationEndpointURL">authenticationendpoint/email_otp.do</Parameter>
             <Parameter name="GmailRefreshToken">gmailRefreshTokenValue</Parameter>
-            <Parameter name="SendgridAuthTokenType">Bearer</Parameter>
             <Parameter name="GmailEmailEndpoint">https://www.googleapis.com/gmail/v1/users/[userId]/messages/send</Parameter>
             <Parameter name="SendgridURLParams">sendgridURLParamsValue</Parameter>
         </AuthenticatorConfig>
         <AuthenticatorConfig name="MicrosoftWindowsLive" enabled="true">
             <Parameter name="AuthnEndpoint">https://login.live.com/oauth20_authorize.srf</Parameter>
             <Parameter name="UserInfoEndpoint">https://apis.live.net/v5.0/me?access_token=</Parameter>
-            <Parameter name="Tags">Social-Login</Parameter>
             <Parameter name="AuthTokenEndpoint">https://login.live.com/oauth20_token.srf</Parameter>
+            <Parameter name="Tags">Social-Login</Parameter>
+        </AuthenticatorConfig>
+        <AuthenticatorConfig name="IdentifierExecutor" enabled="true">
+            <Parameter name="ValidateUsername">false</Parameter>
         </AuthenticatorConfig>
         <AuthenticatorConfig name="x509CertificateAuthenticator" enabled="true">
             <Parameter name="AuthenticationEndpoint">https://localhost:8443/x509-certificate-servlet</Parameter>
             <Parameter name="username">CN</Parameter>
         </AuthenticatorConfig>
-        <AuthenticatorConfig name="OAuthRequestPathAuthenticator" enabled="true">
-            <Parameter name="Tags">Request-Path</Parameter>
-        </AuthenticatorConfig>
-        <AuthenticatorConfig name="IWAKerberosAuthenticator" enabled="">
-            <Parameter name="Tags">Enterprise</Parameter>
-        </AuthenticatorConfig>
-        <AuthenticatorConfig name="FacebookAuthenticator" enabled="true">
-            <Parameter name="UserInfoEndpoint">https://graph.facebook.com/me</Parameter>
-            <Parameter name="Tags">Social-Login</Parameter>
-            <Parameter name="AuthTokenEndpoint">https://graph.facebook.com/oauth/access_token</Parameter>
-            <Parameter name="AuthnEndpoint">http://www.facebook.com/dialog/oauth</Parameter>
-        </AuthenticatorConfig>
-        <AuthenticatorConfig name="SessionExecutor" enabled="true">
-            <Parameter name="MaxSessionCount">1</Parameter>
-        </AuthenticatorConfig>
         <AuthenticatorConfig name="TwitterAuthenticator" enabled="">
             <Parameter name="Tags">Social-Login</Parameter>
-        </AuthenticatorConfig>
-        <AuthenticatorConfig name="BasicAuthRequestPathAuthenticator" enabled="true">
-            <Parameter name="AuthMechanism">basic</Parameter>
-            <Parameter name="Tags">Request-Path</Parameter>
         </AuthenticatorConfig>
         <AuthenticatorConfig name="GithubAuthenticator" enabled="">
             <Parameter name="Tags">Social-Login</Parameter>
@@ -205,15 +188,35 @@
         <AuthenticatorConfig name="Office365Authenticator" enabled="">
             <Parameter name="Tags">OIDC</Parameter>
         </AuthenticatorConfig>
-        <AuthenticatorConfig name="SAMLSSOAuthenticator" enabled="true">
-            <Parameter name="Tags">SAML</Parameter>
+        <AuthenticatorConfig name="SessionExecutor" enabled="true">
+            <Parameter name="MaxSessionCount">1</Parameter>
         </AuthenticatorConfig>
         <AuthenticatorConfig name="OpenIDConnectAuthenticator" enabled="true">
             <Parameter name="iatValidityPeriod">300</Parameter>
             <Parameter name="enableIatValidation">true</Parameter>
             <Parameter name="Tags">OIDC</Parameter>
         </AuthenticatorConfig>
+        <AuthenticatorConfig name="OAuthRequestPathAuthenticator" enabled="true">
+            <Parameter name="Tags">Request-Path</Parameter>
+        </AuthenticatorConfig>
+        <AuthenticatorConfig name="BasicAuthRequestPathAuthenticator" enabled="true">
+            <Parameter name="Tags">Request-Path</Parameter>
+            <Parameter name="AuthMechanism">basic</Parameter>
+        </AuthenticatorConfig>
+        <AuthenticatorConfig name="FacebookAuthenticator" enabled="true">
+            <Parameter name="Tags">Social-Login</Parameter>
+            <Parameter name="AuthTokenEndpoint">https://graph.facebook.com/oauth/access_token</Parameter>
+            <Parameter name="UserInfoEndpoint">https://graph.facebook.com/me</Parameter>
+            <Parameter name="AuthnEndpoint">http://www.facebook.com/dialog/oauth</Parameter>
+        </AuthenticatorConfig>
         <AuthenticatorConfig name="MagicLinkAuthenticator" enabled="true">
+            <Parameter name="MagicLinkAuthenticationEndpointURL">authenticationendpoint/magic_link_notification.do</Parameter>
+        </AuthenticatorConfig>
+        <AuthenticatorConfig name="IWAKerberosAuthenticator" enabled="">
+            <Parameter name="Tags">Enterprise</Parameter>
+        </AuthenticatorConfig>
+        <AuthenticatorConfig name="SAMLSSOAuthenticator" enabled="true">
+            <Parameter name="Tags">SAML</Parameter>
         </AuthenticatorConfig>
     </AuthenticatorConfigs>
 

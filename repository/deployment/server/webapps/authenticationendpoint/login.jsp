@@ -714,6 +714,22 @@
            $('#googleOneTapForm').submit();
         }
 
+        /**
+         * Checks whether the given URL has a scheme that is allowed for redirection.
+         *
+         * @param {string} url - URL to check.
+         * @returns {boolean} true if the URL can be used for redirection.
+         */
+        function isAllowedRedirectURL(url) {
+            try {
+                var protocol = new URL(url, window.location.href).protocol;
+
+                return [ "javascript:", "data:", "vbscript:", "file:" ].indexOf(protocol) === -1;
+            } catch (e) {
+                return false;
+            }
+        }
+
         function checkSessionKey() {
             var proxyPath = "<%=contextPath%>"
             let loginRequestPath = "<%=loginContextRequestUrl%>"
@@ -726,7 +742,8 @@
                 url: proxyPath + loginRequestPath,
                 xhrFields: { withCredentials: true },
                 success: function (data) {
-                    if (data && data.status == 'redirect' && data.redirectUrl && data.redirectUrl.length > 0) {
+                    if (data && data.status == 'redirect' && data.redirectUrl && data.redirectUrl.length > 0
+                        && isAllowedRedirectURL(data.redirectUrl)) {
                         window.location.href = data.redirectUrl;
                     }
                 },

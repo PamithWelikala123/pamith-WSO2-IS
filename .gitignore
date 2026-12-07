@@ -1,0 +1,26 @@
+# Ignore everything
+*
+
+# Allow the .gitignore itself
+!.gitignore
+
+# Allow path down to webapps
+!repository/
+!repository/deployment/
+!repository/deployment/server/
+!repository/deployment/server/webapps/
+
+# Account Recovery
+!repository/deployment/server/webapps/accountrecoveryendpoint/
+!repository/deployment/server/webapps/accountrecoveryendpoint/**
+
+# Authentication
+!repository/deployment/server/webapps/authenticationendpoint/
+!repository/deployment/server/webapps/authenticationendpoint/**
+
+# My Account
+!repository/deployment/server/webapps/myaccount/
+!repository/deployment/server/webapps/myaccount/**
+
+# IDE files
+.idea/

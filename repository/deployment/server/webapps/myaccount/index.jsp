@@ -39,7 +39,7 @@
                 window.location.href = applicationDomain+'/'+"myaccount"
             }
         </script>
-        <script src="/myaccount/auth-spa-2.1.1.min.js"></script>
+        <script src="/myaccount/auth-spa-2.1.3.min.js"></script>
     </head>
     <body>
         <script>

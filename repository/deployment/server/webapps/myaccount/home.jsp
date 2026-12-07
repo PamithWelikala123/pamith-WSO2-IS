@@ -110,7 +110,7 @@
         ></script>
         <!-- End of custom change password form reset script -->
 
-        <script defer src="/myaccount/static/js/runtime.ff3d63da.js?73f1d27ee654dc4f"></script><script defer src="/myaccount/static/js/0.97670be8.js?73f1d27ee654dc4f"></script><script defer src="/myaccount/static/js/1.a7809b91.js?73f1d27ee654dc4f"></script><script defer src="/myaccount/static/js/vendor.498ae906.js?73f1d27ee654dc4f"></script><script defer src="/myaccount/static/js/main.c6ce88ae.js?73f1d27ee654dc4f"></script></head>
+        <script defer src="/myaccount/static/js/runtime.b8c2f428.js?b8ff9cc31c094613"></script><script defer src="/myaccount/static/js/0.97670be8.js?b8ff9cc31c094613"></script><script defer src="/myaccount/static/js/1.a7809b91.js?b8ff9cc31c094613"></script><script defer src="/myaccount/static/js/vendor.af82bb2e.js?b8ff9cc31c094613"></script><script defer src="/myaccount/static/js/main.4f72e805.js?b8ff9cc31c094613"></script></head>
     <body>
         <noscript>
             You need to enable JavaScript to run this app.

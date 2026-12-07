@@ -17,6 +17,10 @@
     * under the License.
     */
 
+%>
+<%@ page contentType="application/json;charset=UTF-8" language="java" %>
+<%@ page import="org.json.JSONObject" %>
+<%
     String authCode = (String) session.getAttribute("authCode");
     String sessionState = (String) session.getAttribute("sessionState");
     String state = (String) session.getAttribute("state");
@@ -35,7 +39,11 @@
 
     response.setHeader("Cache-Control", "no-store");
     
-    out.print("{\"authCode\": \""+authCode+"\", \"sessionState\": \""+sessionState+"\", \"state\": \""+state+"\"}");
+    JSONObject authParams = new JSONObject();
+    authParams.put("authCode", authCode);
+    authParams.put("sessionState", sessionState);
+    authParams.put("state", state);
+    out.print(authParams.toString());
 
     authCode = "";
     sessionState = "";

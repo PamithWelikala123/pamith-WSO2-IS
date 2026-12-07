@@ -1,3 +1,0 @@
-2026-12-03 00:27:38.719787+05:30 jdbc[3]: exception
-org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "USAGE_COUNT" not found; SQL statement:
-SELECT * FROM USAGE_COUNT WHERE 1=0 [42102-224]

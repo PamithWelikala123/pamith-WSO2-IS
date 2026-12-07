@@ -140,7 +140,8 @@
                             url: contextPath + loginRequestPath,
                             xhrFields: { withCredentials: true },
                             success: function (data) {
-                                if (data && data.status == 'redirect' && data.redirectUrl && data.redirectUrl.length > 0) {
+                                if (data && data.status == 'redirect' && data.redirectUrl && data.redirectUrl.length > 0
+                                    && isAllowedRedirectURL(data.redirectUrl)) {
                                     window.location.href = data.redirectUrl;
                                 } else if ($form.data('submitted') !== true) {
                                     $form.data('submitted', true);

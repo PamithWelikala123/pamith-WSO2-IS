@@ -68,6 +68,8 @@
                 if (unlockTime != null) {
                   errorMessage = String.format(IdentityManagementEndpointUtil.i18n(resourceBundle,"error.user.account.temporarly.locked"), unlockTime);
                 }
+            } else if (errorMessage.equalsIgnoreCase("user.account.disabled")) {
+                errorMessage = IdentityManagementEndpointUtil.i18n(resourceBundle,"error.user.account.disabled");
             } else if (errorMessage.equalsIgnoreCase(SMSOTPConstants.ERROR_USER_RESEND_COUNT_EXCEEDED_MSG)) {
                 errorMessage = AuthenticationEndpointUtil.i18n(resourceBundle, "error.resent.count.exceeded");
             } else if (SMSOTPUtils.useInternalErrorCodes()) {

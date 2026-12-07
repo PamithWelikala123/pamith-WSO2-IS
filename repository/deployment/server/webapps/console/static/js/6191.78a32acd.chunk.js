@@ -1,1 +1,0 @@
-"use strict";(self.webpackChunk_wso2is_console=self.webpackChunk_wso2is_console||[]).push([[6191],{6191:(s,e,o)=>{o.r(e)}}]);

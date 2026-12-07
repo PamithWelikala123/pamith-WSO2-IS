@@ -60,6 +60,8 @@
                 if (unlockTime != null) {
                     errorMessage = String.format(AuthenticationEndpointUtil.i18n(resourceBundle, "error.user.account.temporarly.locked"), unlockTime);
                 }
+            } else if (error.equalsIgnoreCase("user.account.disabled")) {
+                errorMessage = AuthenticationEndpointUtil.i18n(resourceBundle, "error.user.account.disabled");
             } else if (!error.equalsIgnoreCase(AuthenticationEndpointUtil.i18n(resourceBundle, error))) {
                 errorMessage = AuthenticationEndpointUtil.i18n(resourceBundle, error);
             }

@@ -44,6 +44,8 @@
 
             if (errorMessage.equalsIgnoreCase("user.account.locked")) {
                 errorMessage = IdentityManagementEndpointUtil.i18n(resourceBundle,"error.user.account.locked");
+            } else if (errorMessage.equalsIgnoreCase("user.account.disabled")) {
+                errorMessage = IdentityManagementEndpointUtil.i18n(resourceBundle,"error.user.account.disabled");
             } else {
                 errorMessage = AuthenticationEndpointUtil.i18n(resourceBundle, "error.retry");
             }

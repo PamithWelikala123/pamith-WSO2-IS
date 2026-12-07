@@ -48,10 +48,11 @@
 
 <%
     String encodedClaim = Encode.forHtmlAttribute(request.getParameter("claim"));
+    String encodedRequired = Encode.forHtmlAttribute(request.getParameter("required"));
 %>
 
 <div class="ui fluid search selection dropdown"  id="country-dropdown">
-    <input type="hidden" required="${ param.required }"
+    <input type="hidden" required="<%= encodedRequired %>"
     data-testid="request-claims-page-form-field-claim-<%= encodedClaim %>-input"
     name="claim_mand_<%= encodedClaim %>" id="claim_mand_<%= encodedClaim %>">
     <i class="dropdown icon"></i>
